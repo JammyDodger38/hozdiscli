@@ -2,7 +2,7 @@
 import MainSlider from '@/components/shared/MainSlider/MainSlider'
 import MainSliderSkeleton from '@/components/shared/MainSlider/MainSliderSkeleton'
 import { fetchProducts } from '@/lib/productApi'
-import { useProductStore } from '@/store/ProductStore'
+import { useCatalogStore } from '@/store/CatalogStore'
 import { useUserStore } from '@/store/UserStore'
 import dynamic from 'next/dynamic'
 import React, { useEffect, useState } from 'react'
@@ -20,7 +20,7 @@ const HomePage = () => {
 	const { user } = useUserStore()
 	const [productsOrders, setProductsOrders] = useState()
 	const [productsViews, setProductsViews] = useState()
-	const { selectedType, selectedSubType } = useProductStore() // Подключаемся к состоянию из Zustand
+	const { selectedType, selectedSubType } = useCatalogStore() // Подключаемся к состоянию из Zustand
 	const [isLoading, setIsLoading] = useState(true)
 
 	const [message, setMessage] = useState('Идёт проверка reCAPTCHA...')

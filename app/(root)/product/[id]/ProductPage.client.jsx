@@ -8,7 +8,7 @@ import { createBasket } from '@/lib/basketApi'
 import { createBasketItem, updateBasketItem } from '@/lib/basketUtils'
 import { editOneProduct } from '@/lib/productApi'
 import { wrappingCost } from '@/lib/utils'
-import { useProductStore } from '@/store/ProductStore'
+import { useBasketStore } from '@/store/BasketStore'
 import { useUserStore } from '@/store/UserStore'
 import { Minus, Pencil, Plus } from 'lucide-react'
 import Image from 'next/image'
@@ -18,7 +18,7 @@ import { Breadcrumbs } from './breadcrumbs'
 
 export default function ProductPageClient({ initialProduct }) {
 	const [isEditOpen, setIsEditOpen] = useState(false)
-	const { setBasket } = useProductStore()
+	const { setBasket } = useBasketStore()
 	const { user, isAuth } = useUserStore()
 	const [quantity, setQuantity] = useState(1)
 	const [dataProduct, setDataProduct] = useState(initialProduct.product)

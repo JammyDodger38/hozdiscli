@@ -1,9 +1,9 @@
-import { useProductStore } from '@/store/ProductStore'
+import { useCatalogStore } from '@/store/CatalogStore'
 import { ChevronRight } from 'lucide-react' // Или другой иконки
 import Link from 'next/link' // Или другой библиотеки для роутинга
 
 export function Breadcrumbs({ category, subcategory, productName }) {
-	const { types, subTypes } = useProductStore()
+	const { types, subTypes } = useCatalogStore()
 	const transliteratedType = types.find(
 		type => type.name === category
 	)?.transliteratedName

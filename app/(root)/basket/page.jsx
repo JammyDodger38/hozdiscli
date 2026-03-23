@@ -18,8 +18,9 @@ import {
 	editBasketProduct,
 } from '@/lib/basketApi'
 import { updateBasketItem } from '@/lib/basketUtils'
+import { formatCurrencyRub } from '@/lib/utils'
 import { createOrder } from '@/lib/orderApi'
-import { useProductStore } from '@/store/ProductStore'
+import { useBasketStore } from '@/store/BasketStore'
 import { useUserStore } from '@/store/UserStore'
 import { Trash2 } from 'lucide-react'
 import Image from 'next/image'
@@ -29,7 +30,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import toast from 'react-hot-toast'
 
 export default function page() {
-	const { basket, setBasket } = useProductStore()
+	const { basket, setBasket } = useBasketStore()
 	const { user, isAuth } = useUserStore()
 	const [isModalOpen, setIsModalOpen] = useState(false)
 	const [tempValues, setTempValues] = useState({})
@@ -245,11 +246,7 @@ export default function page() {
 										/>
 									</TableCell>
 									<TableCell className='text-right'>
-										{new Intl.NumberFormat('ru', {
-											style: 'currency',
-											currency: 'RUB',
-											minimumFractionDigits: 0,
-										}).format(item.cost)}
+										{formatCurrencyRub(item.cost)}
 									</TableCell>
 								</TableRow>
 							))}
@@ -338,11 +335,7 @@ export default function page() {
 											className='w-20'
 										/>
 										<p className='font-semibold'>
-											{new Intl.NumberFormat('ru', {
-												style: 'currency',
-												currency: 'RUB',
-												minimumFractionDigits: 0,
-											}).format(item.cost)}
+											{formatCurrencyRub(item.cost)}
 										</p>
 									</div>
 								</div>
@@ -354,11 +347,7 @@ export default function page() {
 			<div className='mt-5 flex flex-col sm:flex-row justify-between items-center gap-4'>
 				<div className='text-xl font-bold'>
 					Итого:
-					{new Intl.NumberFormat('ru', {
-						style: 'currency',
-						currency: 'RUB',
-						minimumFractionDigits: 0,
-					}).format(parseInt(costBasket))}
+					{formatCurrencyRub(costBasket)}
 					руб.
 				</div>
 				<div className='space-x-2'>

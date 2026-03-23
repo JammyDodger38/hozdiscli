@@ -1,10 +1,10 @@
-import { useProductStore } from '@/store/ProductStore'
+import { useCatalogStore } from '@/store/CatalogStore'
 import { useEffect, useMemo, useState } from 'react'
 import ProductItem from '../ProductItem/ProductItem'
 import SkeletonItem from '../ProductItem/SkeletonProductItem'
 
 export default function ProductList() {
-	const { products, types } = useProductStore()
+	const { products, types } = useCatalogStore()
 	const [isLoading, setIsLoading] = useState(true)
 
 	useEffect(() => {

@@ -1,10 +1,6 @@
-'use client'
-import AuthCheck from '@/components/features/AuthCheck/AuthCheck'
 import RecaptchaLoader from '@/components/layouts/RecaptchaLoader'
-import { useUserStore } from '@/store/UserStore'
 import localFont from 'next/font/local'
 import Head from 'next/head'
-import { useState } from 'react'
 import { Toaster } from 'react-hot-toast'
 import './globals.css'
 
@@ -29,8 +25,6 @@ const openSansLight = localFont({
 })
 
 export default function RootLayout({ children }) {
-	const { setUser, setIsAuth } = useUserStore()
-	const [loading, setLoading] = useState(true)
 	return (
 		<html lang='ru'>
 			<Head>
@@ -49,11 +43,6 @@ export default function RootLayout({ children }) {
 			<body
 				className={`${openSans.variable} ${openSansBold.variable} ${openSansLight.variable} antialiased min-h-screen`}
 			>
-				<AuthCheck
-					setUser={setUser}
-					setIsAuth={setIsAuth}
-					setIsLoading={setLoading}
-				/>
 				<RecaptchaLoader />
 				{children}
 				<Toaster />

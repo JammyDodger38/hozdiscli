@@ -1,6 +1,6 @@
 import { fetchProducts } from '@/lib/productApi'
 import { cn } from '@/lib/utils'
-import { useProductStore } from '@/store/ProductStore'
+import { useCatalogStore } from '@/store/CatalogStore'
 import { Search, X } from 'lucide-react'
 import { usePathname, useRouter } from 'next/navigation'
 import React from 'react'
@@ -8,7 +8,7 @@ import { useClickAway, useDebounce } from 'react-use'
 import { SearchResults } from './SearchResults'
 
 export default function SearchInput({ className }) {
-	const { products, setProducts } = useProductStore()
+	const { products, setProducts } = useCatalogStore()
 	const [productSearch, setProductSearch] = React.useState('')
 	const [filter, setFilter] = React.useState('')
 	const [focused, setFocused] = React.useState(false)

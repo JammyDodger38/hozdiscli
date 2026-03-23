@@ -5,7 +5,7 @@ import { AuthModal } from '@/components/modals/AuthModal/AuthModal'
 import { Container } from '@/components/shared/Container/Container'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
-import { useProductStore } from '@/store/ProductStore'
+import { useBasketStore } from '@/store/BasketStore'
 import { ArrowRight, Copy, MapPin, Phone, ShoppingCart, X } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -18,8 +18,7 @@ export default function Header({
 	hasCart = true,
 	className,
 }) {
-	const { basket, selectedType, setSelectedType, setSelectedSubType } =
-		useProductStore()
+	const { basket } = useBasketStore()
 	const router = useRouter()
 	const [openAuthModal, setOpenAuthModal] = React.useState(false)
 	const [menuActive, setMenuActive] = React.useState(false)
@@ -31,10 +30,7 @@ export default function Header({
 		toast.success('Cкопировано!')
 	}
 
-	const handleResetFilters = () => {
-		setSelectedType({})
-		setSelectedSubType({})
-	}
+	const handleResetFilters = () => {}
 
 	const costBasket = useMemo(() => {
 		const total = basket?.reduce((sum, item) => sum + item.cost, 0) || 0

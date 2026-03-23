@@ -1,4 +1,5 @@
-'use client'
+"use client"
+import AuthCheck from "@/components/features/AuthCheck/AuthCheck"
 import { EditTab } from '@/components/features/ProfileTabs/EditTab'
 import { OrdersTab } from '@/components/features/ProfileTabs/OrdersTab'
 import { UsersTab } from '@/components/features/ProfileTabs/UsersTab'
@@ -6,15 +7,16 @@ import { Button } from '@/components/ui/button'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { fetchOneOrder, fetchOrders } from '@/lib/orderApi'
 import { fetchUsers } from '@/lib/userApi'
-import { useProductStore } from '@/store/ProductStore'
+import { useOrdersStore } from '@/store/OrdersStore'
 import { useUserStore } from '@/store/UserStore'
 import { useRouter } from 'next/navigation'
 import { useEffect, useState } from 'react'
 
 export default function page() {
 	const { user, setUsers, setUser, setIsAuth, isAuth } = useUserStore()
-	const { setOrders } = useProductStore()
+	const { setOrders } = useOrdersStore()
 	const [activeTab, setActiveTab] = useState('orders')
+	const [loading, setLoading] = useState(true)
 	const router = useRouter()
 
 	const logOut = () => {
@@ -70,6 +72,7 @@ export default function page() {
 
 	return (
 		<div className='container mx-auto p-6'>
+			<AuthCheck setUser={setUser} setIsAuth={setIsAuth} setIsLoading={setLoading} />
 			<div className='flex justify-between items-start mb-6'>
 				<div>
 					<h1 className='text-3xl font-bold'>Админ панель</h1>

@@ -11,12 +11,12 @@ import {
 	fetchSubTypes,
 	fetchTypes,
 } from '@/lib/productApi'
-import { useProductStore } from '@/store/ProductStore'
+import { useCatalogStore } from '@/store/CatalogStore'
 import { useState } from 'react'
 import toast from 'react-hot-toast'
 
 export function EditTab() {
-	const { types, subTypes, setTypes, setSubTypes } = useProductStore()
+	const { types, subTypes, setTypes, setSubTypes } = useCatalogStore()
 
 	const [isUploadModalOpen, setIsUploadModalOpen] = useState(false)
 	const [currentModal, setCurrentModal] = useState(null)

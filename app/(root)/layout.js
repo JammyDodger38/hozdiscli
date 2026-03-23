@@ -4,7 +4,8 @@ import Footer from '@/components/layouts/Footer/Footer'
 import Header from '@/components/layouts/Header/Header'
 import { fetchBasket } from '@/lib/basketApi'
 import { fetchSubTypes, fetchTypes } from '@/lib/productApi'
-import { useProductStore } from '@/store/ProductStore'
+import { useBasketStore } from '@/store/BasketStore'
+import { useCatalogStore } from '@/store/CatalogStore'
 import { useUserStore } from '@/store/UserStore'
 import { useEffect, useState } from 'react'
 import { isMobile } from 'react-device-detect'
@@ -13,7 +14,8 @@ import { useMediaQuery } from 'react-responsive'
 export default function HomeLayout({ children }) {
 	const isMobileResponse = useMediaQuery({ query: '(max-width: 768px)' })
 	const { user } = useUserStore()
-	const { types, subTypes, setTypes, setSubTypes, setBasket } = useProductStore()
+	const { types, subTypes, setTypes, setSubTypes } = useCatalogStore()
+	const { setBasket } = useBasketStore()
 	const [isClient, setIsClient] = useState(false)
 
 	useEffect(() => {

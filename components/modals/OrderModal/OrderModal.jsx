@@ -11,14 +11,14 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group'
 import { Textarea } from '@/components/ui/textarea'
-import { useProductStore } from '@/store/ProductStore'
+import { useBasketStore } from '@/store/BasketStore'
 import { useUserStore } from '@/store/UserStore'
 import Link from 'next/link'
 import { useState } from 'react'
 
 export function OrderModal({ isOpen, onClose, onSubmit, total }) {
 	const { user, isAuth } = useUserStore()
-	const { basket, setBasket } = useProductStore()
+	const { basket, setBasket } = useBasketStore()
 
 	const [formData, setFormData] = useState({
 		userId: isAuth ? user?.id : null,

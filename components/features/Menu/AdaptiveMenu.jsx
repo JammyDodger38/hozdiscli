@@ -12,7 +12,7 @@ import {
 	SheetTitle,
 	SheetTrigger,
 } from '@/components/ui/sheet'
-import { useProductStore } from '@/store/ProductStore'
+import { useCatalogStore } from '@/store/CatalogStore'
 import { Camera, ChevronLeft, ChevronRight, Menu, X } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -27,7 +27,7 @@ export default function AdaptiveMenu() {
 		setSelectedType,
 		selectedSubType,
 		setSelectedSubType,
-	} = useProductStore()
+	} = useCatalogStore()
 
 	const [isOpen, setIsOpen] = useState(false)
 	const [activeCategory, setActiveCategory] = useState(null)

@@ -1,7 +1,7 @@
 'use client'
 
 import { fetchProducts } from '@/lib/productApi'
-import { useProductStore } from '@/store/ProductStore'
+import { useCatalogStore } from '@/store/CatalogStore'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import toast from 'react-hot-toast'
@@ -28,7 +28,7 @@ export function useProductsController({
 		setTotalCount,
 		currentPage,
 		setCurrentPage,
-	} = useProductStore()
+	} = useCatalogStore()
 
 	const transliteratedType = types.filter(
 		type => type.transliteratedName === category

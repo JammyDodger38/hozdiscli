@@ -1,5 +1,5 @@
 import { cn } from '@/lib/utils'
-import { useProductStore } from '@/store/ProductStore'
+import { useCatalogStore } from '@/store/CatalogStore'
 import Image from 'next/image'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
@@ -15,7 +15,7 @@ export default function MenuList({ active, setActive, className }) {
 		setSelectedType,
 		selectedSubType,
 		setSelectedSubType,
-	} = useProductStore()
+	} = useCatalogStore()
 
 	const router = useRouter()
 	const [hoverType, setHoverType] = React.useState(null)

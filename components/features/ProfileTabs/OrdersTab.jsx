@@ -11,12 +11,12 @@ import {
 	TableRow,
 } from '@/components/ui/table'
 import { fetchOneOrder } from '@/lib/orderApi'
-import { useProductStore } from '@/store/ProductStore'
+import { useOrdersStore } from '@/store/OrdersStore'
 import { ArrowUpDown } from 'lucide-react'
 import { useState } from 'react'
 
 export function OrdersTab() {
-	const { orders, setOrders } = useProductStore()
+	const { orders, setOrders } = useOrdersStore()
 	const [sortField, setSortField] = useState('date')
 	const [sortDirection, setSortDirection] = useState('desc')
 	const [selectedOrder, setSelectedOrder] = useState(null)

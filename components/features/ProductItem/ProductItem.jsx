@@ -2,7 +2,7 @@ import { Button } from '@/components/ui/button'
 import { createBasket } from '@/lib/basketApi'
 import { createBasketItem, updateBasketItem } from '@/lib/basketUtils'
 import { wrappingCost } from '@/lib/utils'
-import { useProductStore } from '@/store/ProductStore'
+import { useBasketStore } from '@/store/BasketStore'
 import { useUserStore } from '@/store/UserStore'
 import { ShoppingCart } from 'lucide-react'
 import Image from 'next/image'
@@ -12,7 +12,7 @@ import toast from 'react-hot-toast'
 
 export default function ProductItem({ device }) {
 	const { user, isAuth } = useUserStore()
-	const { basket, setBasket } = useProductStore()
+	const { basket, setBasket } = useBasketStore()
 
 	const editImgUrl = url => {
 		return url.substring(url.lastIndexOf('/') + 1)
